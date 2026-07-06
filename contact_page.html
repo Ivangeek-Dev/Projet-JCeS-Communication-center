@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCeS communication Center</title>
+    <link rel="stylesheet" href="mainStyle.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="contact_page">
+    <nav class="navbar5">
+        <ul>
+            <li><a href="main.html">Acceuil</a></li>
+            <li><a href="Apropos_page.html">À propos</a></li>
+            <li><a href="Noservices_page.html">Nos services</a></li>
+            <li><a href="Galerie_page.html">Galerie</a></li>
+            <li><a href="contact_page.html">Contactez-nous</a></li>
+        </ul>
+
+    </nav>
+    <section class="contact-page">
+        <div class="login-container">
+
+
+            <div class="left-pannel">
+                <h2>Contactez nous ici !!</h2>
+                <p>Prenez deux minutes pour remplir ce formulaire et l'equipe JCeS vous recontactera très rapidement !!</p>
+            </div>
+
+
+            <div class="right-pannel">
+                <form action="" class="contact-form">
+
+                    <div class="input-group">
+                        <label for="last name">Nom:</label>
+                        <input type="text" id="last name" name="last name" placeholder="votre nom" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="surname">Prenom:</label>
+                        <input type="text" id="surname" name="surname" placeholder="votre prenom" required>  
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Adesse Email</label>
+                        <input type="email" id="email" name="email" placeholder="JCeS@gmail.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone">Telepnone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="6xxxxxxxx" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="country">Pays</label>
+                        <select name="country" id="country">
+                            <option value="">choisissez votre pays</option>
+                            <option value="CM">🇨🇲 Cameroun</option>
+                            <option value="GA">🇬🇦 Gabon</option>
+                            <option value="CI">🇨🇮 Côte d'Ivoire</option>
+                            <option value="SN">🇸🇳 Sénégal</option>
+                            <option value="CG">🇨🇬 Congo</option>
+                            <option value="CD">🇨🇩 RD Congo</option>
+                            <option value="FR">🇫🇷 France</option>
+                            <option value="BE">🇧🇪 Belgique</option>
+                            <option value="DE">🇩🇪 Allemagne</option>
+                            <option value="CH">🇨🇭 Suisse</option>
+                            <option value="IT">🇮🇹 Italie</option>
+                            <option value="ES">🇪🇸 Espagne</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="mesage"> Votre message</label>
+                        <textarea name="message" id="message" placeholder="ecrivez votre message ici" required rows="5"></textarea>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn-submit">Envoyer</button>
+                        <button type="reset" class="btn-reset">Effacer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <script src="mainScript.js"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  
+    padding-left: 700px;
+}
+ul li {
+  float: left;
+}
+ul li a {
+  display: block;
+  color: white;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  
+}
+nav{
+    background-image: linear-gradient(to right, #295bb3 20%, #1d3d75  40%);
+    
+
+}
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #295bb3  ;
+}
+ul li a:hover {
+    color:  #ffd700 ;
+    border-bottom: 3px solid #ffd700 ;
+}
+/* section 1 se la page d'acceuil*/
+.badge{
+    color: #ffd700;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+.fist-tle{
+    font-size: 50px;
+    color: #ffff;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+.nbr-1{
+    color:#ffd700 ;
+}
+.btn-realisation{
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid #ffd700 ;
+    color: #ffd700 ;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+
+
+}
+.btn-realisation:hover{
+    background-color: #0e0d0d;
+    color:#f1f0e5 ;
+}
+.hero-acc {
+  display: flex;
+  justify-content: space-between; /* Pousse le texte à gauche et les cartes à droite */
+  align-items: flex-start;        /* Aligne parfaitement les sommets avec le titre */
+  padding: 60px 5%;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Le couloir de gauche pour le texte */
+.acc-left {
+  width: 55%; /* Le texte prend un peu plus de la moitié de l'écran */
+}
+
+/*  Le couloir de droite pour le bloc de cartes */
+.acc-right {
+  width: 40%; /* Les cartes prennent le reste de l'espace à droite */
+}
+.carte-stack{
+    perspective: 1000px;
+    position: relative;
+    width: 400px;
+    height: 300px;
+    margin-left: auto;
+    margin-top: 20px;
+  
+}
+/*classe des cartes*/
+.carte-item {
+  position: absolute; /* Superpose toutes les cartes à la même place */
+  width: 350px; /* Taille de la carte */
+  height: 200px;
+  background: rgba(3, 3, 3, 0.03); /* Un fond blanc presque transparent (3%) */
+  border: 1px solid rgba(12, 12, 12, 0.1); /* Une bordure blanche très fine et translucide */
+  color: #1a1919;
+  border-radius: 12px;
+  padding: 15px;
+  font-weight: bold;
+  backdrop-filter: blur(10px); /* L'effet "flou de verre" derrière la carte */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Une ombre douce sous la carte */
+  margin-left: auto;
+  margin-top: 40px;
+  animation: defilementRecul 10s infinite ease-in-out;
+  font-size: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+/* Carte 1 (au premier plan) */
+.carte-item:nth-child(1) { transform: translateZ(0); }
+
+/* Carte 2 (légèrement décalée et éloignée) */
+.carte-item:nth-child(2) {
+  transform: translate3d(20px, -30px, -50px);
+  z-index: -1; /* Passe derrière la carte 1 */
+}
+
+/* Carte 3 */
+.carte-item:nth-child(3) {
+  transform: translate3d(40px, -60px, -100px);
+  z-index: -2;
+}
+
+/* Carte 4 */
+.carte-item:nth-child(4) {
+  transform: translate3d(60px, -90px, -150px);
+  z-index: -3;
+}
+
+/* Carte 5 (la plus éloignée et la plus décalée) */
+.carte-item:nth-child(5) {
+  transform: translate3d(80px, -120px, -200px);
+  z-index: -4;
+}
+/*gestion de l'animation des cartes*/
+@keyframes defilementRecul {
+  0% {
+    /* Position de départ : la carte est tout devant */
+    transform: translate3d(0, 0, 0);
+    z-index: 5;
+    opacity: 1;
+  }
+  15% {
+    /* La carte glisse rapidement vers la gauche pour s'extirper du paquet */
+    transform: translate3d(-200px, 0, 0);
+    z-index: 5;
+  }
+  20% {
+    /* Pendant qu'elle est sur le côté, elle plonge en arrière-plan (axe Z négatif) */
+    transform: translate3d(-200px, -20px, -100px);
+    z-index: 1; /* Elle passe instantanément derrière toutes les autres */
+  }
+  35% {
+    /* Elle revient au centre du paquet, mais tout au fond */
+    transform: translate3d(40px, -60px, -100px);
+    z-index: 1;
+  }
+  100% {
+    /* Elle remonte doucement vers l'avant pendant que les autres font leur voyage */
+    transform: translate3d(0, 0, 0);
+    z-index: 5;
+  }
+  
+}
+/* Carte 1 (Secrétariat) : démarre tout de suite */
+.carte-item:nth-child(1) { animation-delay: 0s; }
+
+/* Carte 2 (Infographie) : attend 2 secondes */
+.carte-item:nth-child(2) { animation-delay: 2s; }
+
+/* Carte 3 (Sérigraphie) : attend 4 secondes */
+.carte-item:nth-child(3) { animation-delay: 4s; }
+
+/* Carte 4 (Services en ligne) : attend 6 secondes */
+.carte-item:nth-child(4) { animation-delay: 6s; }
+
+/* Carte 5 (Formations) : attend 8 secondes */
+.carte-item:nth-child(5) { animation-delay: 8s; }
+/*espaces en construction*/
+.general{
+    text-align: center;
+    color: #f1f0e5;
+    margin-top: 300px;
+    font-size: 50px;
+}
+/*section 2 de la page d'acceuil*/
+
+.prestations-acc{
+  background: linear-gradient(to bottom, #0000, #0f172a);
+  padding: 100px 8%;
+  text-align: center;
+}
+.prestations-acc h2{
+  color: #ffd700;
+  font-size: 42px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+.prestations-acc h2::after{
+  content: '';
+  display: block;
+  width: 200px;
+  height: 3px;
+  background: #ffd700;
+  margin: 10px auto 0;
+}
+.prestations-acc p{
+  color: #ffff;
+  font-size: 28px;
+  opacity: 0.8;
+  margin-top: 50px ;
+  margin-bottom: 50px;
+}
+/*Gestion des cartes acceuil*/
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);/*3 colonnes pour les cartes*/
+  /*espace entre les carte*/
+  row-gap: 20px;
+  column-gap: 1px;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  
+}
+.service-card{
+  background-color: #0f2547;
+  border-radius: 12px;
+  padding: 10px 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 350px;
+  width: 250px;
+  
+}
+/*effet sur les cartes*/
+.service-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.6);
+  border-color: rgba(255, 215, 0, 0.6);
+}
+/*gestion des icones*/
+.service-icon{
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+.service-icon i{
+  color: #ffff;
+  font-size: 45px;
+  margin-top: 40px;
+  
+}
+.service-icon i:hover{
+  color: #ffd700;
+}
+
+.service-card h3{
+  color: #ffd700;
+  font-size: 20px;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  margin-top: 0px;
+
+}
+.service-card h3:hover{
+  color: #ffff;
+}
+.service-card ul{
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+}
+.service-card li{
+  color: #ffff;
+  font-size: 16px;
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 20px;
+}
+.service-card li::before{
+  content: '.';
+  position: absolute;
+  left: 0;
+  color: #ffd700;
+  font-size: 20px;
+  line-height: 16px;
+}
+
+
+
+/*==================================
+code css pour la page de contact */
+
+
+
+
+.contact_page{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  gap: 40px;
+}
+.navbar5{
+  width: 100%;
+}
+.login-container{
+  display: flex;
+  width: 1000px;
+  max-width: 100%;
+  min-height: 550px;
+  background-color: #ffff;
+  border-radius: 25px;
+  box-shadow: 0 24px 38px rgba(0,0,0,0.25), 0 20px 20px rgba(0,0,0,0.22);
+  overflow: hidden;
+}
+.right-pannel {
+  flex: 1;
+  background-color: #ffff;
+  padding: 40px;
+}
+.left-pannel {
+  flex: 1;
+  background-color: #0f2547;
+  padding: 40px;
+  color: #ffd700;
+  
+  /* L'effet magique se met ici ! */
+  border-radius: 0 190px 190px 0;
+  box-shadow: 8px 0 15px -3px #ffd700;
+  position: relative;
+  z-index: 2;
+  margin-right: -15px; /* Permet à l'ombre de déborder joliment sur le blanc */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+.left-pannel p{
+  font-size: 16px;
+  line-height: 1.6; 
+}
+.left-pannel h2{
+  font-size: 32px;
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+}
+.input-group{
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+
+}
+.input-group label{
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #295bb3;
+}
+.input-group input{
+  width: 100%;
+  padding: 2px 3px;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-family: inherit;
+}
+.input-group select{
+  width: 100%;
+  padding: 2px 3px;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-family: inherit;
+}
+.input-group textarea{
+  width: 100%;
+  padding: 2px 3px;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-family: inherit;
+  resize: vertical;
+}
+.btn-group{
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 12px 25px;
+  border-radius: 22px;
+  font-weight: 800;
+  cursor: alias;
+  width: 20px;
+  height: 30px;
+
+}
+.btn-submit{
+  background-color: #0f2547;
+  color: #ffff;
+  border: none;
+}
+.btn-reset{
+  background-color: #ffd700;
+  border: 1px solid #ccc;
+}
